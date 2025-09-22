@@ -1,4 +1,4 @@
-# Домашнее задание к занятию "`Работа с данными (DDL/DML)`" - `Ничиговский Иван`
+# Домашнее задание к занятию "`SQL. Часть 2`" - `Ничиговский Иван`
 
 ### Инструкция по выполнению домашнего задания
 
@@ -21,52 +21,85 @@
 
 ---
 
-### Задание 1
+### Задания
 
 `Приведите ответ в свободной форме........`
 
-1. `Список пользователей`
+### Задание 1
 
 ```sql
-CREATE USER 'sys_temp'@'localhost' IDENTIFIED BY 'password';
-SELECT user, host FROM mysql.user;
+SELECT
+s.first_name AS "Имя сотрудника",
+s.last_name AS "Фамилия сотрудника",
+ci.city AS "Город",
+store_customer_count.customer_count AS "Количество покупателей"
+FROM store
+JOIN staff s ON store.store_id = s.store_id
+JOIN address a ON store.address_id = a.address_id
+JOIN city ci ON a.city_id = ci.city_id
+JOIN (
+SELECT store_id, COUNT(customer_id) AS customer_count
+FROM customer
+GROUP BY store_id
+HAVING COUNT(customer_id) > 300
+) AS store_customer_count ON store.store_id = store_customer_count.store_id;
 ```
 
 ![screen](https://github.com/nichigovsky/github-hw/blob/main/img/1_screen.png)
 
-2. `Список прав для пользователя sys_temp`
+### Задание 2
 
 ```sql
-GRANT ALL PRIVILEGES ON *.* TO 'sys_temp'@'localhost' WITH GRANT OPTION;
-FLUSH PRIVILEGES;
-SHOW GRANTS FOR 'sys_temp'@'localhost';
+SELECT COUNT(film_id) AS "Количество фильмов длиннее среднего"
+FROM film
+WHERE length > (SELECT AVG(length) FROM film);
 ```
 
 ![screen](https://github.com/nichigovsky/github-hw/blob/main/img/2_screen.png)
 
-3. `Переподключить юзера, восстановить дамп, сформировать ER-диаграмму`
+### Задание 3
 
 ```sql
-ALTER USER 'sys_temp'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
-FLUSH PRIVILEGES;
-CREATE DATABASE sakila;
+SELECT
+DATE_FORMAT(payment_date, '%Y-%m') AS "Месяц",
+SUM(amount) AS "Общая сумма платежей",
+COUNT(rental_id) AS "Количество аренд"
+FROM payment
+GROUP BY DATE_FORMAT(payment_date, '%Y-%m')
+ORDER BY SUM(amount) DESC
+LIMIT 1;
 ```
 
 ![screen](https://github.com/nichigovsky/github-hw/blob/main/img/3_screen.png)
 
----
+### Задание 4
 
-### Задание 2
+```sql
+SELECT
+s.first_name AS "Имя",
+s.last_name AS "Фамилия",
+COUNT(p.payment_id) AS "Количество продаж",
+CASE
+    WHEN COUNT(p.payment_id) > 8000 THEN 'Да'
+    ELSE 'Нет'
+END AS "Премия"
+FROM payment p
+JOIN staff s ON p.staff_id = s.staff_id
+GROUP BY s.staff_id;
+```
 
-| Название таблицы | Название первичного ключа |
-| ---------------- | ------------------------- |
-| actor            | actor_id                  |
-| film_actor       | actor_id, film_id         |
-| film             | film_id                   |
-| film_category    | film_id, category_id      |
-| category         | category_id               |
-| customer         | customer_id               |
-| address          | address_id                |
-| city             | city_id                   |
-| country          | country_id                |
-| film_text        | film_id                   |
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/4_screen.png)
+
+### Задание 5
+
+```sql
+SELECT title AS "Название фильма"
+FROM film
+WHERE film_id NOT IN (
+SELECT DISTINCT i.film_id
+FROM rental r
+INNER JOIN inventory i ON r.inventory_id = i.inventory_id
+);
+```
+
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/5_screen.png)
