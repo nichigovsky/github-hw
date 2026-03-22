@@ -1,4 +1,4 @@
-# Домашнее задание к занятию "`SQL. Часть 2`" - `Ничиговский Иван`
+# Домашнее задание к занятию "`Репликация и масштабирование. Часть 1`" - `Ничиговский Иван`
 
 ### Инструкция по выполнению домашнего задания
 
@@ -23,83 +23,32 @@
 
 ### Задания
 
-`Приведите ответ в свободной форме........`
-
 ### Задание 1
 
-```sql
-SELECT
-s.first_name AS "Имя сотрудника",
-s.last_name AS "Фамилия сотрудника",
-ci.city AS "Город",
-store_customer_count.customer_count AS "Количество покупателей"
-FROM store
-JOIN staff s ON store.store_id = s.store_id
-JOIN address a ON store.address_id = a.address_id
-JOIN city ci ON a.city_id = ci.city_id
-JOIN (
-SELECT store_id, COUNT(customer_id) AS customer_count
-FROM customer
-GROUP BY store_id
-HAVING COUNT(customer_id) > 300
-) AS store_customer_count ON store.store_id = store_customer_count.store_id;
-```
-
-![screen](https://github.com/nichigovsky/github-hw/blob/main/img/1_screen.png)
+- Репликация _master-slave_ подразумевает под собой наличие одного (в некоторых случаях нескольких) master сервера, доступного на добавление, обновление и удаление записей, и нескольких slave серверов, которые доступны только для чтение со стороны пользователя.
+- Репликация _master-master_ подразумевает под собой настройку master-slave таким образом, что каждая реплика является одновременно и master'ом, и slave'ом, т.е. для каждого сервера доступны операции на добваление, обновление, удаление и чтение записей. Такой подходя сложнее поддерживать, т.к. в случае replication lag есть вероятность чтения устаревших данных с одного из серверов.
 
 ### Задание 2
 
-```sql
-SELECT COUNT(film_id) AS "Количество фильмов длиннее среднего"
-FROM film
-WHERE length > (SELECT AVG(length) FROM film);
-```
+Выполните конфигурацию master-slave репликации, примером можно пользоваться из лекции.
+Приложите скриншоты конфигурации, выполнения работы: состояния и режимы работы серверов.
 
+Конфигурация:
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/1_screen.png)
 ![screen](https://github.com/nichigovsky/github-hw/blob/main/img/2_screen.png)
+
+Режим работы:
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/3_screen.png)
 
 ### Задание 3
 
-```sql
-SELECT
-DATE_FORMAT(payment_date, '%Y-%m') AS "Месяц",
-SUM(amount) AS "Общая сумма платежей",
-COUNT(rental_id) AS "Количество аренд"
-FROM payment
-GROUP BY DATE_FORMAT(payment_date, '%Y-%m')
-ORDER BY SUM(amount) DESC
-LIMIT 1;
-```
+Выполните конфигурацию master-master репликации. Произведите проверку.
+Приложите скриншоты конфигурации, выполнения работы: состояния и режимы работы серверов.
 
-![screen](https://github.com/nichigovsky/github-hw/blob/main/img/3_screen.png)
-
-### Задание 4
-
-```sql
-SELECT
-s.first_name AS "Имя",
-s.last_name AS "Фамилия",
-COUNT(p.payment_id) AS "Количество продаж",
-CASE
-    WHEN COUNT(p.payment_id) > 8000 THEN 'Да'
-    ELSE 'Нет'
-END AS "Премия"
-FROM payment p
-JOIN staff s ON p.staff_id = s.staff_id
-GROUP BY s.staff_id;
-```
-
+Конфигурация:
 ![screen](https://github.com/nichigovsky/github-hw/blob/main/img/4_screen.png)
-
-### Задание 5
-
-```sql
-SELECT title AS "Название фильма"
-FROM film
-WHERE film_id NOT IN (
-SELECT DISTINCT i.film_id
-FROM rental r
-INNER JOIN inventory i ON r.inventory_id = i.inventory_id
-);
-```
-
 ![screen](https://github.com/nichigovsky/github-hw/blob/main/img/5_screen.png)
+
+Режим работы:
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/6_screen.png)
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/7_screen.png)
