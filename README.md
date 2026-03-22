@@ -34,11 +34,11 @@
 Приложите скриншоты конфигурации, выполнения работы: состояния и режимы работы серверов.
 
 Конфигурация:
-![screen](https://github.com/nichigovsky/github-hw/blob/main/img/1_screen.png)
-![screen](https://github.com/nichigovsky/github-hw/blob/main/img/2_screen.png)
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/1-master.png)
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/2-slave.png)
 
 Режим работы:
-![screen](https://github.com/nichigovsky/github-hw/blob/main/img/3_screen.png)
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/3-replica-status.png)
 
 ### Задание 3
 
@@ -46,9 +46,9 @@
 Приложите скриншоты конфигурации, выполнения работы: состояния и режимы работы серверов.
 
 Конфигурация:
-![screen](https://github.com/nichigovsky/github-hw/blob/main/img/4_screen.png)
-![screen](https://github.com/nichigovsky/github-hw/blob/main/img/5_screen.png)
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/4-master.png)
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/5-master.png)
 
 Режим работы:
-![screen](https://github.com/nichigovsky/github-hw/blob/main/img/6_screen.png)
-![screen](https://github.com/nichigovsky/github-hw/blob/main/img/7_screen.png)
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/6-master-status.png)
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/7-master-status.png)
