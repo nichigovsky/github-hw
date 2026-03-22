@@ -28,4 +28,27 @@
 - Репликация _master-slave_ подразумевает под собой наличие одного (в некоторых случаях нескольких) master сервера, доступного на добавление, обновление и удаление записей, и нескольких slave серверов, которые доступны только для чтение со стороны пользователя.
 - Репликация _master-master_ подразумевает под собой настройку master-slave таким образом, что каждая реплика является одновременно и master'ом, и slave'ом, т.е. для каждого сервера доступны операции на добваление, обновление, удаление и чтение записей. Такой подходя сложнее поддерживать, т.к. в случае replication lag есть вероятность чтения устаревших данных с одного из серверов.
 
+### Задание 2
 
+Выполните конфигурацию master-slave репликации, примером можно пользоваться из лекции.
+Приложите скриншоты конфигурации, выполнения работы: состояния и режимы работы серверов.
+
+Конфигурация:
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/1_screen.png)
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/2_screen.png)
+
+Режим работы:
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/3_screen.png)
+
+### Задание 3
+
+Выполните конфигурацию master-master репликации. Произведите проверку.
+Приложите скриншоты конфигурации, выполнения работы: состояния и режимы работы серверов.
+
+Конфигурация:
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/4_screen.png)
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/5_screen.png)
+
+Режим работы:
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/6_screen.png)
+![screen](https://github.com/nichigovsky/github-hw/blob/main/img/7_screen.png)
